@@ -73,14 +73,32 @@ To add your real links, update `CONTACT_LINKS` in `app.py` (email,
 LinkedIn, GitHub) and drop your resume PDF into `static/` as
 `resume.pdf`.
 
-## Deploying
+## Deploying (static site — always online)
 
-This is a standard Flask app, so it deploys anywhere Python apps run:
-Render, Railway, Fly.io, PythonAnywhere, or a VPS behind gunicorn/nginx.
-For production, don't use the Flask dev server — run it with gunicorn,
-e.g.:
+The site is a single page with no forms, so it is published as a
+**static site**: `build.py` asks the Flask app for its page once and saves
+it, with the CSS and JS, into `public/`. A static host serves that folder
+straight from a CDN, so the page opens instantly at any time — there is no
+server that has to wake up first, and on Render a static site is free and
+doesn't use any of the free instance hours.
+
+Build it yourself:
 
 ```bash
-pip install gunicorn
-gunicorn app:app
+pip install -r requirements.txt
+python build.py
+python -m http.server 8000 --directory public   # open http://localhost:8000
 ```
+
+Render settings (**New → Static Site**, connect this repo):
+
+| Setting           | Value                                             |
+|-------------------|---------------------------------------------------|
+| Build command     | `pip install -r requirements.txt && python build.py` |
+| Publish directory | `public`                                          |
+
+Every push to `main` rebuilds the site, so editing the content in `app.py`
+is still all you need to do.
+
+`app.py` still runs as a normal Flask app (`python app.py`, or
+`gunicorn app:app` on a server) if you ever need that.
