@@ -4,20 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{ profile.name }} — {{ profile.title }}</title>
+<meta name="description" content="{{ profile.name }}: Computer Science &amp; Engineering graduate, AI/ML practitioner and founder of Project Aethrix, Dhaka.">
+<meta name="theme-color" content="#04060a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="modulepreload" href="{{ url_for('static', filename='vendor/three.module.min.js') }}">
 </head>
 <body>
 
 <div id="cursor"></div>
 <div id="cursor-ring"></div>
 
-<canvas id="net"></canvas>
-<div class="mesh"></div>
-<div class="scanlines"></div>
-<div class="grain"></div>
-<div class="vignette"></div>
+<!-- 3D night city (static/js/scene.js) -->
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="sky-fallback" aria-hidden="true"></div>
+<div class="flash" id="flash" aria-hidden="true"></div>
+<div class="veil" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
 <div id="progress"></div>
 
 <div id="palette-overlay">
@@ -43,15 +49,15 @@
 </nav>
 
 <section class="hero">
-  <div class="hero-tag"><span class="bar"></span> {{ profile.tagline }}</div>
+  <div class="hero-tag"><span class="bar"></span> {{ profile.tagline|safe }}</div>
   <h1><span class="glitch" id="glitchTitle" data-text="{{ profile.headline_line1 }}">{{ profile.headline_line1 }}</span><br>{{ profile.headline_line2_prefix }} <span class="grad">{{ profile.headline_highlight }}</span>.</h1>
   <div class="hero-role mono"><span id="typed"></span><span class="cursor-blink"></span></div>
-  <p class="hero-desc">{{ profile.bio_short }}</p>
+  <p class="hero-desc">{{ profile.bio_short|safe }}</p>
   <div class="hero-cta">
     <a href="#work" class="btn btn-primary magnetic">View my work</a>
     <a href="#contact" class="btn btn-ghost magnetic">Get in touch</a>
   </div>
-  <div class="scroll-hint"><div class="line"></div> SCROLL</div>
+  <div class="scroll-hint mono"><div class="line"></div> SCROLL TO FLY THROUGH THE CITY</div>
 </section>
 
 <section id="about">
@@ -59,7 +65,7 @@
     <div><div class="sec-num mono">01 — ABOUT</div><h2>Who I am</h2></div>
   </div>
   <div class="about-grid">
-    <div class="about-text reveal">
+    <div class="about-text panel reveal">
       {% for para in profile.bio_paragraphs %}
       <p>{{ para|safe }}</p>
       {% endfor %}
@@ -85,15 +91,17 @@
 
 <section id="achievements">
   <div class="sec-head reveal">
-    <div><div class="sec-num mono">02 — ACHIEVEMENTS</div><h2>Achievements</h2></div>
+    <div><div class="sec-num mono">02 — ACHIEVEMENTS</div><h2>Certificates</h2></div>
   </div>
   <div class="achievements-grid reveal">
     {% if achievements %}
       {% for ach in achievements %}
-      <div class="achievement-card">
-        <img src="{{ url_for('static', filename=ach.image) }}" alt="{{ ach.title }}">
+      <div class="achievement-card" data-tilt>
+        {% if ach.image %}<img src="{{ url_for('static', filename=ach.image) }}" alt="{{ ach.title }}">{% endif %}
+        <div class="achievement-badge mono">{{ '%02d'|format(loop.index) }}</div>
         <div class="achievement-title">{{ ach.title }}</div>
         {% if ach.issuer %}<div class="achievement-issuer">{{ ach.issuer }}</div>{% endif %}
+        {% if ach.date %}<div class="achievement-date mono">{{ ach.date }}</div>{% endif %}
       </div>
       {% endfor %}
     {% else %}
@@ -106,9 +114,9 @@
   <div class="sec-head reveal">
     <div><div class="sec-num mono">03 — WORK</div><h2>Selected projects</h2></div>
   </div>
-  <div class="projects reveal">
+  <div class="projects">
     {% for project in projects %}
-    <div class="project" data-tilt>
+    <article class="project reveal" data-tilt>
       <div class="project-idx">{{ '%02d'|format(loop.index) }}</div>
       <div>
         <h3>{{ project.title }}</h3>
@@ -116,9 +124,19 @@
         <div class="project-tags">
           {% for tag in project.tags %}<span>{{ tag }}</span>{% endfor %}
         </div>
+        {% if project.live or project.github %}
+        <div class="project-links mono">
+          {% if project.live %}<a href="{{ project.live }}" target="_blank" rel="noopener">Live site ↗</a>{% endif %}
+          {% if project.github %}<a href="{{ project.github }}" target="_blank" rel="noopener">GitHub ↗</a>{% endif %}
+        </div>
+        {% endif %}
       </div>
-      <div class="project-arrow">↗</div>
-    </div>
+      {% if project.live or project.github %}
+      <a class="project-arrow" href="{{ project.live or project.github }}" target="_blank" rel="noopener" aria-label="Open {{ project.title }}">↗</a>
+      {% else %}
+      <div class="project-arrow" aria-hidden="true">↗</div>
+      {% endif %}
+    </article>
     {% endfor %}
   </div>
 </section>
@@ -129,7 +147,7 @@
   </div>
   <div class="reveal">
     {% for pub in publications %}
-    <div class="pub">
+    <div class="pub panel">
       <h3>{% if pub.url %}<a href="{{ pub.url }}" target="_blank" rel="noopener">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h3>
       <div class="venue">{{ pub.venue }}</div>
       <p>{{ pub.description }}</p>
@@ -144,9 +162,9 @@
       <div class="sec-num mono" style="margin-bottom:20px;">05 — CONTACT</div>
       <div class="contact-big">{{ profile.contact_headline_prefix }} <span class="grad">{{ profile.contact_headline_highlight }}</span> {{ profile.contact_headline_suffix }}</div>
     </div>
-    <div class="contact-links reveal">
+    <div class="contact-links panel reveal">
       {% for link in contact_links %}
-      <a href="{{ link.url }}">{{ link.label }} <span>{{ link.hint }}</span></a>
+      <a href="{{ link.url }}"{% if not link.url.startswith('mailto:') %} target="_blank" rel="noopener"{% endif %}>{{ link.label }} <span>{{ link.hint }}</span></a>
       {% endfor %}
     </div>
   </div>
@@ -161,5 +179,6 @@
   window.SITE_DATA = {{ site_data_json|safe }};
 </script>
 <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='js/scene.js') }}"></script>
 </body>
 </html>
