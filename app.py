@@ -31,12 +31,13 @@ PROFILE = {
     "name": "Jonayed Hossain",
     "title": "AI/ML Engineer",
     "nav_logo": "JONAYED HOSSAIN",
-    "tagline": "Data Analyst,AI / ML Practitioner· ",
+    "tagline": "Skilled in SQL, Excel &amp; Python · RAG, LLM, AI &amp; ML Practitioner",
     "headline_line1": "Building systems that understand,",
     "headline_line2_prefix": "not just",
     "headline_highlight": "compute",
     "bio_short": (
-        "Myself Jonayed Hossain from Dhaka, Bangladesh."
+        "Computer Science &amp; Engineering graduate from Dhaka, Bangladesh, "
+        "and founder of Project Aethrix."
     ),
     "bio_paragraphs": [
         "I'm Jonayed Hossain. I completed SSC from Mowna High School, and "
@@ -45,18 +46,21 @@ PROFILE = {
         "Dhaka, with specialization in <strong>Artificial Intelligence and "
         "Machine Learning</strong>.",
 
-        "Currently, I'm working on data for Data Analysis. Since I worked on "
-        "AI and Machine Learning projects, my interest is in data — so that's "
-        "why I analyze different types of data.",
+        "I founded <strong>Project Aethrix</strong>, an IT startup that builds "
+        "websites, apps and AI chatbots for clients. I also work with data "
+        "&mdash; SQL, Excel and Python &mdash; because my AI and Machine Learning "
+        "projects showed me how much good data matters.",
 
-        "My projects include School Management System, Bus-Ticket App, "
-        "University AI Chatbot, and Healthcare Chatbot For Diabetes Mellitus "
-        "(Hybrid Model). I've also published two conference papers — "
-        "<em>Compact Vision Transformers For BFMRX Bone Fracture Detection</em> "
-        "and <em>Blockchain Based Document Verification System Using Ethereum "
-        "Smart Contracts and Cryptographic Hashing</em> — in SaTC 2026. I care "
-        "about systems that are explainable, efficient, and genuinely useful — "
-        "not just accurate on a benchmark.",
+        "My recent projects include a <strong>Document Intelligence System</strong>, "
+        "a fully local <strong>LLM chatbot</strong>, and <strong>BE</strong>, my own "
+        "Banglish programming language. Before that I built a Healthcare Chatbot "
+        "For Diabetes Mellitus (Hybrid Model), a University AI Chatbot, a School "
+        "Management System and a Bus-Ticket App. I've also published two "
+        "conference papers &mdash; <em>Compact Vision Transformers For BFMRX Bone "
+        "Fracture Detection</em> and <em>Blockchain Based Document Verification "
+        "System Using Ethereum Smart Contracts and Cryptographic Hashing</em> "
+        "&mdash; in SaTC 2026. I care about systems that are explainable, "
+        "efficient, and genuinely useful &mdash; not just accurate on a benchmark.",
 
         "I'm a huge Barcelona fan. A Messi fanboy.",
     ],
@@ -64,14 +68,16 @@ PROFILE = {
     "clock_timezone": "Asia/Dhaka",
     "footer_city": "Dhaka",
     "contact_headline_prefix": "More Updates",
-    "contact_headline_highlight": "Will Be",
-    "contact_headline_suffix": "Come.",
+    "contact_headline_highlight": "Are",
+    "contact_headline_suffix": "Coming.",
 }
 
 TYPED_PHRASES = [
-    "I worked on RAG and LLM based system.",
-    "I worked on AI and Machine Learning.",
-    "I worked on Data Analysis.",
+    "I build RAG and LLM based systems.",
+    "I work on AI and Machine Learning.",
+    "I analyze data with SQL, Excel and Python.",
+    "I founded Project Aethrix.",
+    "I created my own programming language, BE.",
 ]
 
 TERMINAL_LINES = [
@@ -80,8 +86,9 @@ TERMINAL_LINES = [
     ["jonayed_hossain", "v"],
     ["", ""],
     ["degree      : B.Sc. CSE, NSU (2026)", "kv"],
-    ["focus       : Data Analysis, AI & ML", "kv"],
-    ["stack       : FastAPI · Vector DBs · LLMs", "kv"],
+    ["focus       : RAG · LLMs · AI & ML · Data", "kv"],
+    ["stack       : Python · SQL · FastAPI · Django", "kv"],
+    ["founder     : Project Aethrix", "kv"],
     ["publications: 2 × IEEE", "kv"],
     ["location    : Dhaka, BD", "kv"],
     ["status      : open_to_work", "status"],
@@ -89,17 +96,88 @@ TERMINAL_LINES = [
 
 STATS = [
     {"count": 2, "value": None, "label": "IEEE Publications"},
-    {"count": 4, "value": None, "label": "Years Studying CSE"},
+    {"count": 8, "value": None, "label": "Projects Built"},
     {"count": None, "value": "AI & ML", "label": "Specialization"},
     {"count": None, "value": "Dhaka", "label": "Based in Bangladesh"},
 ]
 
+# Certificates. "image" is optional (put the file in static/achievements/).
 ACHIEVEMENTS = [
-    # Add certificates here later, e.g.:
-    # {"title": "Certificate Name", "issuer": "Issuer", "image": "achievements/cert1.jpg"},
+    {"title": "Compact Vision Transformers for BFMRX Bone Fracture Detection",
+     "issuer": "IEEE Conference Paper · Certificate Awarded", "date": "Published March 24, 2026"},
+    {"title": "Blockchain Based Document Verification System",
+     "issuer": "IEEE Conference Paper · Certificate Awarded", "date": "SaTC 2026"},
+    {"title": "Introduction to Data Analytics",
+     "issuer": "Simplilearn SkillUp · Certificate of Completion",
+     "date": "August 23, 2026 · Code 10640308"},
+    {"title": "SQL for Data Analysis",
+     "issuer": "Simplilearn SkillUp · Certificate of Completion",
+     "date": "September 5, 2026 · Code 10696643"},
 ]
 
+GITHUB = "https://github.com/Jonayed100"
+
 PROJECTS = [
+    {
+        "title": "Document Intelligence System",
+        "description": (
+            "Reads invoices, receipts, scanned PDFs, photos and spreadsheets, "
+            "turns every invoice into structured data with a confidence score, "
+            "checks it for mistakes and sends problems to a human review queue. "
+            "99.8% field accuracy on 110 labelled invoices."
+        ),
+        "tags": ["AI", "OCR", "FastAPI", "PostgreSQL"],
+        "github": GITHUB + "/document-intelligence-system",
+    },
+    {
+        "title": "Local LLM Chatbot",
+        "description": (
+            "A private AI chatbot that runs fully on your own computer with "
+            "Ollama (Llama 3.2, Qwen). Works offline, streams replies word by "
+            "word, remembers the conversation and shows how fast every answer was."
+        ),
+        "tags": ["LLM", "Ollama", "Offline AI"],
+        "github": GITHUB + "/local-llm-chatbot",
+    },
+    {
+        "title": "BE – Banglish Programming Language",
+        "description": (
+            "My own programming language: Bangla words typed in English letters "
+            "(dhoro, dekhao, jodi), with a Python engine, friendly error messages, "
+            "a browser code editor, a VS Code extension and 14 lessons."
+        ),
+        "tags": ["Programming Language", "Python", "Developer Tools"],
+        "github": GITHUB + "/Banglish-BE",
+    },
+    {
+        "title": "Project Aethrix",
+        "description": (
+            "The website of my IT startup, built with Django and PostgreSQL: "
+            "client sign-up and ordering, separate admin and founder dashboards, "
+            "and live demo projects. Online 24/7."
+        ),
+        "tags": ["Django", "PostgreSQL", "Startup"],
+        "live": "https://project-aethrix.onrender.com",
+        "github": GITHUB + "/aethrix-website",
+    },
+    {
+        "title": "Healthcare Chatbot For Diabetes Mellitus (Hybrid Model)",
+        "description": (
+            "A hybrid-model healthcare chatbot for diabetes mellitus questions, "
+            "using RAG with Llama 3 and a Random Forest Classifier for risk "
+            "assessment. My senior project at North South University."
+        ),
+        "tags": ["Healthcare AI", "RAG", "Hybrid Model"],
+        "github": GITHUB + "/healthcare-chatbot-diabetes",
+    },
+    {
+        "title": "University AI Chatbot",
+        "description": (
+            "An AI-powered chatbot built to answer university-related queries "
+            "for students and visitors."
+        ),
+        "tags": ["AI", "Chatbot"],
+    },
     {
         "title": "School Management System",
         "description": (
@@ -115,42 +193,6 @@ PROJECTS = [
             "bus ticket purchases."
         ),
         "tags": ["Booking System", "Web App"],
-    },
-    {
-        "title": "University AI Chatbot",
-        "description": (
-            "An AI-powered chatbot built to answer university-related queries "
-            "for students and visitors."
-        ),
-        "tags": ["AI", "Chatbot"],
-    },
-    {
-        "title": "Healthcare Chatbot For Diabetes Mellitus (Hybrid Model)",
-        "description": (
-            "A hybrid-model healthcare chatbot focused on supporting users "
-            "with diabetes mellitus-related queries."
-        ),
-        "tags": ["Healthcare AI", "Hybrid Model"],
-    },
-    {
-        "title": "Compact Vision Transformers For BFMRX Bone Fracture Detection",
-        "description": (
-            "A compact vision transformer approach for detecting bone "
-            "fractures from medical imaging — published as an IEEE conference "
-            "paper."
-        ),
-        "tags": ["Computer Vision", "Vision Transformers", "Medical Imaging"],
-    },
-    {
-        "title": (
-            "Blockchain Based Document Verification System Using Ethereum "
-            "Smart Contracts and Cryptographic Hashing"
-        ),
-        "description": (
-            "A document verification system built on Ethereum smart contracts "
-            "and cryptographic hashing — published as an IEEE conference paper."
-        ),
-        "tags": ["Blockchain", "Ethereum", "Smart Contracts"],
     },
 ]
 
@@ -189,10 +231,17 @@ CONTACT_LINKS = [
     {
         "label": "LinkedIn",
         "hint": "CONNECT",
-        "url": (
-            "https://www.linkedin.com/in/jonayed-hossain-1b032139"
-            "?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
-        ),
+        "url": "https://www.linkedin.com/in/jonayed-hossain-1b0321390",
+    },
+    {
+        "label": "GitHub",
+        "hint": "SEE MY CODE",
+        "url": GITHUB,
+    },
+    {
+        "label": "Project Aethrix",
+        "hint": "MY STARTUP",
+        "url": "https://project-aethrix.onrender.com",
     },
 ]
 

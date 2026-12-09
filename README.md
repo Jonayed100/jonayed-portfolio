@@ -1,10 +1,12 @@
 # Jonayed Hossain — Portfolio (Flask)
 
-A single-page, animated portfolio site. The animated frontend (particle
-network, custom cursor, glitch text, command palette, skill radar chart,
-3D-tilt project cards) is the same as before — it's now served by a small
-**Python/Flask** app instead of being a standalone HTML file, and all the
-content lives in Python (`app.py`) rather than hardcoded in the markup.
+A single-page, animated portfolio site with a 3D background: a night city
+built in code with [three.js](https://threejs.org) — rain, lightning, moving
+traffic and a glowing AI core. Scrolling the page flies the camera down
+through the streets. On top sit glass panels with the content, a custom
+cursor, glitch text, a command palette (⌘K) and 3D-tilt cards.
+
+All the content lives in Python (`app.py`), not in the markup.
 
 ```
 portfolio-flask/
@@ -12,9 +14,12 @@ portfolio-flask/
 ├── requirements.txt
 ├── templates/
 │   └── index.html         # Jinja2 template (structure only, no hardcoded content)
+├── build.py               # Saves the page as a static site in public/
 ├── static/
 │   ├── css/style.css       # All styling
-│   └── js/main.js          # All interactivity (cursor, palette, canvas, radar…)
+│   ├── js/main.js          # Interactivity (cursor, palette, typing, tilt…)
+│   ├── js/scene.js         # The 3D night city (three.js)
+│   └── vendor/             # three.js r160 (MIT licence), served from this site
 ├── .vscode/
 │   ├── launch.json          # Run/debug config for VS Code
 │   └── settings.json
@@ -69,9 +74,14 @@ at the top of `app.py` (`PROFILE`, `SKILLS`, `PROJECTS`, `PUBLICATIONS`,
 `CONTACT_LINKS`, etc.). Edit those and refresh the page; you shouldn't
 need to touch `templates/index.html` or the CSS/JS for routine updates.
 
-To add your real links, update `CONTACT_LINKS` in `app.py` (email,
-LinkedIn, GitHub) and drop your resume PDF into `static/` as
-`resume.pdf`.
+Projects can have a `github` and a `live` link; certificates go in
+`ACHIEVEMENTS` (an `image` is optional — put it in `static/achievements/`).
+Contact links are in `CONTACT_LINKS`.
+
+The 3D scene works on phones too: it renders fewer pixels when a device is
+slow, pauses when the tab is hidden, has no rain or lightning for people who
+turn on "reduce motion", and falls back to a plain night-sky gradient where
+WebGL isn't available.
 
 ## Deploying (static site — always online)
 
