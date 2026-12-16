@@ -1,9 +1,10 @@
 # Jonayed Hossain — Portfolio (Flask)
 
 A single-page, animated portfolio site with a 3D background built in code
-with [three.js](https://threejs.org): a crystal of dark polished metal with
-glowing molten seams, a burning core and rising embers. Scrolling the page
-breaks it into floating shards, and it comes back together at the end. On
+with [three.js](https://threejs.org): an angular "JH" monogram in dark
+metal with emerald circuit lines, inside rotating diamond frames, over a
+glowing green grid floor with rising sparks. Scrolling the page splits it
+into layers like an exploded view, and it locks back together at the end. On
 top sit glass panels with the content, a custom cursor, glitch text, a
 command palette (⌘K) and 3D-tilt cards.
 
@@ -19,7 +20,7 @@ portfolio-flask/
 ├── static/
 │   ├── css/style.css       # All styling
 │   ├── js/main.js          # Interactivity (cursor, palette, typing, tilt…)
-│   ├── js/scene.js         # The 3D molten crystal (three.js)
+│   ├── js/scene.js         # The 3D JH monogram (three.js)
 │   └── vendor/             # three.js r160 (MIT licence), served from this site
 ├── .vscode/
 │   ├── launch.json          # Run/debug config for VS Code
