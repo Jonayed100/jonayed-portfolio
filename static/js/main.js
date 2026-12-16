@@ -251,3 +251,28 @@
   drawRadar();
   radarObserver.observe(radarCanvas);
   }
+
+/* ===== certificate viewer + one video at a time ===== */
+(function () {
+  const box = document.getElementById('lightbox');
+  if (box) {
+    const img = box.querySelector('img'), cap = box.querySelector('figcaption');
+    let last = null;
+    const close = () => { box.hidden = true; img.removeAttribute('src'); document.body.style.overflow = ''; if (last) last.focus(); };
+    document.querySelectorAll('.achievement-card[data-full]').forEach(card => {
+      card.addEventListener('click', () => {
+        last = card;
+        img.src = card.dataset.full;
+        img.alt = card.dataset.caption || '';
+        cap.textContent = card.dataset.caption || '';
+        box.hidden = false;
+        document.body.style.overflow = 'hidden';
+        box.querySelector('.lightbox-close').focus();
+      });
+    });
+    box.addEventListener('click', close);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
+  }
+  const videos = [...document.querySelectorAll('.work-video video')];
+  videos.forEach(v => v.addEventListener('play', () => videos.forEach(o => { if (o !== v) o.pause(); })));
+})();

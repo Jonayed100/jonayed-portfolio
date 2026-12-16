@@ -39,6 +39,7 @@
     <a href="#about">About</a>
     <a href="#achievements">Achievements</a>
     <a href="#work">Work</a>
+    <a href="#three-d">3D Work</a>
     <a href="#research">Research</a>
     <a href="#contact">Contact</a>
   </div>
@@ -94,19 +95,17 @@
     <div><div class="sec-num mono">02 — ACHIEVEMENTS</div><h2>Certificates</h2></div>
   </div>
   <div class="achievements-grid reveal">
-    {% if achievements %}
-      {% for ach in achievements %}
-      <div class="achievement-card" data-tilt>
-        {% if ach.image %}<img src="{{ url_for('static', filename=ach.image) }}" alt="{{ ach.title }}">{% endif %}
-        <div class="achievement-badge mono">{{ '%02d'|format(loop.index) }}</div>
-        <div class="achievement-title">{{ ach.title }}</div>
-        {% if ach.issuer %}<div class="achievement-issuer">{{ ach.issuer }}</div>{% endif %}
-        {% if ach.date %}<div class="achievement-date mono">{{ ach.date }}</div>{% endif %}
-      </div>
-      {% endfor %}
+    {% for ach in achievements %}
+    <button type="button" class="achievement-card" data-tilt{% if ach.full %} data-full="{{ url_for('static', filename=ach.full) }}" data-caption="{{ ach.title }} — {{ ach.issuer }}"{% endif %}>
+      {% if ach.image %}<span class="achievement-img"><img src="{{ url_for('static', filename=ach.image) }}" alt="{{ ach.title }} certificate" loading="lazy" decoding="async"></span>{% endif %}
+      <span class="achievement-badge mono">{{ '%02d'|format(loop.index) }}{% if ach.full %} · TAP TO VIEW{% endif %}</span>
+      <span class="achievement-title">{{ ach.title }}</span>
+      {% if ach.issuer %}<span class="achievement-issuer">{{ ach.issuer }}</span>{% endif %}
+      {% if ach.date %}<span class="achievement-date mono">{{ ach.date }}</span>{% endif %}
+    </button>
     {% else %}
-      <div class="achievements-empty">Certificates coming soon.</div>
-    {% endif %}
+    <div class="achievements-empty">Certificates coming soon.</div>
+    {% endfor %}
   </div>
 </section>
 
@@ -141,9 +140,38 @@
   </div>
 </section>
 
+<section id="three-d">
+  <div class="sec-head reveal">
+    <div><div class="sec-num mono">04 — 3D WORK</div><h2>Blender films</h2></div>
+  </div>
+  <div class="works">
+    {% for w in works_3d %}
+    <article class="work panel reveal">
+      <div class="work-info">
+        <div class="work-tag mono">{{ w.tag }}</div>
+        <h3>{{ w.title }}</h3>
+        <p>{{ w.description }}</p>
+        <div class="project-tags">{% for d in w.details %}<span>{{ d }}</span>{% endfor %}</div>
+        {% if w.credits %}<p class="work-credits">{{ w.credits }}</p>{% endif %}
+      </div>
+      <div class="work-videos">
+        {% for v in w.videos %}
+        <figure class="work-video">
+          <video controls playsinline preload="none" poster="{{ url_for('static', filename=v.poster) }}">
+            <source src="{{ url_for('static', filename=v.src) }}" type="video/mp4">
+          </video>
+          <figcaption class="mono">{{ v.label|upper }}</figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
 <section id="research">
   <div class="sec-head reveal">
-    <div><div class="sec-num mono">04 — RESEARCH</div><h2>Publications</h2></div>
+    <div><div class="sec-num mono">05 — RESEARCH</div><h2>Publications</h2></div>
   </div>
   <div class="reveal">
     {% for pub in publications %}
@@ -159,7 +187,7 @@
 <section id="contact">
   <div class="contact-wrap">
     <div class="reveal">
-      <div class="sec-num mono" style="margin-bottom:20px;">05 — CONTACT</div>
+      <div class="sec-num mono" style="margin-bottom:20px;">06 — CONTACT</div>
       <div class="contact-big">{{ profile.contact_headline_prefix }} <span class="grad">{{ profile.contact_headline_highlight }}</span> {{ profile.contact_headline_suffix }}</div>
     </div>
     <div class="contact-links panel reveal">
@@ -174,6 +202,11 @@
   <div>© {{ current_year }} {{ profile.name }}</div>
   <div class="mono">DESIGNED &amp; BUILT IN {{ profile.footer_city|upper }}</div>
 </footer>
+
+<div id="lightbox" class="lightbox" hidden>
+  <button type="button" class="lightbox-close" aria-label="Close">✕</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+</div>
 
 <script>
   window.SITE_DATA = {{ site_data_json|safe }};
