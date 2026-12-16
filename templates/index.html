@@ -52,8 +52,12 @@
 <section class="hero">
   <div class="hero-tag"><span class="bar"></span> {{ profile.tagline|safe }}</div>
   <h1><span class="glitch" id="glitchTitle" data-text="{{ profile.headline_line1 }}">{{ profile.headline_line1 }}</span><br>{{ profile.headline_line2_prefix }} <span class="grad">{{ profile.headline_highlight }}</span>.</h1>
-  <a class="founder-badge" href="{{ profile.founder_url }}" target="_blank" rel="noopener">
-    <span class="fb-k">FOUNDER</span><span class="fb-v">{{ profile.founder_of }}</span><span class="fb-arrow" aria-hidden="true">↗</span>
+  <a class="founder-badge" href="{{ profile.founder_url }}" target="_blank" rel="noopener" aria-label="Visit the {{ profile.founder_of }} website">
+    <span class="fb-k">FOUNDER</span>
+    <span class="fb-text">
+      <span class="fb-v">{{ profile.founder_of }}</span>
+      <span class="fb-link"><span class="fb-link-k">Website:</span> <span class="fb-url">{{ profile.founder_url|replace("https://", "") }}</span></span>
+    </span>
   </a>
   <div class="hero-role mono"><span id="typed"></span><span class="cursor-blink"></span></div>
   <p class="hero-desc">{{ profile.bio_short|safe }}</p>
