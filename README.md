@@ -1,10 +1,11 @@
 # Jonayed Hossain — Portfolio (Flask)
 
-A single-page, animated portfolio site with a 3D background: a night city
-built in code with [three.js](https://threejs.org) — rain, lightning, moving
-traffic and a glowing AI core. Scrolling the page flies the camera down
-through the streets. On top sit glass panels with the content, a custom
-cursor, glitch text, a command palette (⌘K) and 3D-tilt cards.
+A single-page, animated portfolio site with a 3D background built in code
+with [three.js](https://threejs.org): a crystal of dark polished metal with
+glowing molten seams, a burning core and rising embers. Scrolling the page
+breaks it into floating shards, and it comes back together at the end. On
+top sit glass panels with the content, a custom cursor, glitch text, a
+command palette (⌘K) and 3D-tilt cards.
 
 All the content lives in Python (`app.py`), not in the markup.
 
@@ -18,7 +19,7 @@ portfolio-flask/
 ├── static/
 │   ├── css/style.css       # All styling
 │   ├── js/main.js          # Interactivity (cursor, palette, typing, tilt…)
-│   ├── js/scene.js         # The 3D night city (three.js)
+│   ├── js/scene.js         # The 3D molten crystal (three.js)
 │   └── vendor/             # three.js r160 (MIT licence), served from this site
 ├── .vscode/
 │   ├── launch.json          # Run/debug config for VS Code

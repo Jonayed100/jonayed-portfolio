@@ -70,6 +70,14 @@ PROFILE = {
 
         "I'm a huge Barcelona fan. A Messi fanboy.",
     ],
+    "founder_of": "Project Aethrix",
+    "founder_url": "https://project-aethrix.onrender.com",
+    "founder_instagram": "https://www.instagram.com/project_aethrix/",
+    "founder_text": (
+        "My IT startup in Dhaka. We build websites, apps and AI chatbots for clients, "
+        "and show our Blender 3D work. Clients can sign up, order a project and follow "
+        "every step from their own dashboard."
+    ),
     "clock_city": "Dhaka",
     "clock_timezone": "Asia/Dhaka",
     "footer_city": "Dhaka",
