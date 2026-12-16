@@ -94,12 +94,12 @@
   let li = 0;
   function typeTerm(){
     if (li >= termLines.length) {
-      termBody.innerHTML += `<div><span class="c">$</span> <span class="cursor-blink" style="display:inline-block;width:8px;height:14px;background:#ff9a3c;"></span></div>`;
+      termBody.innerHTML += `<div><span class="c">$</span> <span class="cursor-blink" style="display:inline-block;width:8px;height:14px;background:#3ee08a;"></span></div>`;
       return;
     }
     const [text, cls] = termLines[li];
     const div = document.createElement('div');
-    if (cls === 'status') div.innerHTML = `<span class="v" style="color:#ff9a3c">${text}</span>`;
+    if (cls === 'status') div.innerHTML = `<span class="v" style="color:#3ee08a">${text}</span>`;
     else if (cls === 'kv') {
       const [k, v] = text.split(':');
       div.innerHTML = `<span class="k">${k}</span><span class="c">:</span><span class="v">${v}</span>`;
@@ -225,7 +225,7 @@
     }
     rctx.closePath();
     rctx.fillStyle = 'rgba(124,111,255,0.22)';
-    rctx.strokeStyle = '#ff9a3c'; rctx.lineWidth = 1.5;
+    rctx.strokeStyle = '#3ee08a'; rctx.lineWidth = 1.5;
     rctx.fill(); rctx.stroke();
     // points
     for (let i=0;i<n;i++){
@@ -233,7 +233,7 @@
       const r = R * skills[i].val * radarProgress;
       const x = cx + r*Math.cos(ang), y = cy + r*Math.sin(ang);
       rctx.beginPath(); rctx.arc(x,y,3,0,Math.PI*2);
-      rctx.fillStyle = '#ff9a3c'; rctx.fill();
+      rctx.fillStyle = '#3ee08a'; rctx.fill();
     }
   }
   const radarObserver = new IntersectionObserver(entries => {
