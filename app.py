@@ -47,9 +47,15 @@ PROFILE = {
         "Machine Learning</strong>.",
 
         "I founded <strong>Project Aethrix</strong>, an IT startup that builds "
-        "websites, apps and AI chatbots for clients. I also work with data "
-        "&mdash; SQL, Excel and Python &mdash; because my AI and Machine Learning "
-        "projects showed me how much good data matters.",
+        "websites, apps and AI chatbots for clients, and I completed the "
+        "<strong>NexLevr internship</strong> as an Agentic AI Developer Intern "
+        "(November&ndash;December 2026). I also work with data &mdash; SQL, Excel "
+        "and Python &mdash; because my AI and Machine Learning projects showed me "
+        "how much good data matters.",
+
+        "Outside code I make 3D films in <strong>Blender</strong>: a monsoon "
+        "village at night starring Bezo, a rigged 3D scan of me, and a drone film "
+        "of Uttara Center Metro Station in Dhaka.",
 
         "My recent projects include a <strong>Document Intelligence System</strong>, "
         "a fully local <strong>LLM chatbot</strong>, and <strong>BE</strong>, my own "
@@ -78,6 +84,7 @@ TYPED_PHRASES = [
     "I analyze data with SQL, Excel and Python.",
     "I founded Project Aethrix.",
     "I created my own programming language, BE.",
+    "I make 3D films in Blender.",
 ]
 
 TERMINAL_LINES = [
@@ -89,6 +96,8 @@ TERMINAL_LINES = [
     ["focus       : RAG · LLMs · AI & ML · Data", "kv"],
     ["stack       : Python · SQL · FastAPI · Django", "kv"],
     ["founder     : Project Aethrix", "kv"],
+    ["internship  : NexLevr · Agentic AI Dev", "kv"],
+    ["3d          : Blender films", "kv"],
     ["publications: 2 × IEEE", "kv"],
     ["location    : Dhaka, BD", "kv"],
     ["status      : open_to_work", "status"],
@@ -101,18 +110,67 @@ STATS = [
     {"count": None, "value": "Dhaka", "label": "Based in Bangladesh"},
 ]
 
-# Certificates. "image" is optional (put the file in static/achievements/).
+# Certificates. "image" is the small picture on the card and "full" the big one
+# that opens when you tap it (both in static/achievements/).
 ACHIEVEMENTS = [
-    {"title": "Compact Vision Transformers for BFMRX Bone Fracture Detection",
-     "issuer": "IEEE Conference Paper · Certificate Awarded", "date": "Published March 24, 2026"},
-    {"title": "Blockchain Based Document Verification System",
-     "issuer": "IEEE Conference Paper · Certificate Awarded", "date": "SaTC 2026"},
-    {"title": "Introduction to Data Analytics",
-     "issuer": "Simplilearn SkillUp · Certificate of Completion",
-     "date": "August 23, 2026 · Code 10640308"},
+    {"title": "NexLevr Internship — Agentic AI Developer Intern",
+     "issuer": "NexLevr · Certificate of Completion",
+     "date": "November 15 – December 15, 2026 · ID NEX2601376",
+     "image": "achievements/nexlevr-thumb.webp", "full": "achievements/nexlevr.webp"},
+    {"title": "Compact Vision Transformers for BFMRX Bone-Fracture Detection",
+     "issuer": "IEEE SaTC 2026 · Certificate of Participation (paper presented)",
+     "date": "Houston, Texas, USA · March 24–26, 2026",
+     "image": "achievements/satc-vit-thumb.webp", "full": "achievements/satc-vit.webp"},
+    {"title": "Blockchain-Based Document Verification System Using Ethereum Smart Contracts and Cryptographic Hashing",
+     "issuer": "IEEE SaTC 2026 · Certificate of Participation (paper presented)",
+     "date": "Houston, Texas, USA · March 24–26, 2026",
+     "image": "achievements/satc-blockchain-thumb.webp", "full": "achievements/satc-blockchain.webp"},
     {"title": "SQL for Data Analysis",
      "issuer": "Simplilearn SkillUp · Certificate of Completion",
-     "date": "September 5, 2026 · Code 10696643"},
+     "date": "September 5, 2026 · Code 10696643",
+     "image": "achievements/sql-thumb.webp", "full": "achievements/sql.webp"},
+    {"title": "Introduction to Data Analytics",
+     "issuer": "Simplilearn SkillUp · Certificate of Completion",
+     "date": "August 23, 2026 · Code 10640308",
+     "image": "achievements/data-analytics-thumb.webp", "full": "achievements/data-analytics.webp"},
+]
+
+# Blender 3D work: each has the finished film and a breakdown (static/work/).
+WORKS_3D = [
+    {
+        "title": "Bezo — Monsoon Village",
+        "tag": "Blender 3D · Character & environment",
+        "description": (
+            "A night in a rural Bangladeshi river village during the monsoon, with "
+            "banana trees, a wooden ferry jetty and lantern light. The star is Bezo, "
+            "a rigged 3D scan of me. The breakdown shows the wireframe and clay passes "
+            "behind the final shots."
+        ),
+        "details": ["Blender 5.3", "Rigged 3D scan", "Night lighting", "Wireframe & clay breakdown"],
+        "credits": ("Models: 1.Quad, evolveduk, xamir, stealth86, enormous (Sketchfab, CC BY 4.0) · "
+                    "Textures: Poly Haven (CC0)"),
+        "videos": [
+            {"label": "Final film", "src": "work/bezo-village.mp4", "poster": "work/bezo-village.webp"},
+            {"label": "Breakdown", "src": "work/bezo-village-breakdown.mp4", "poster": "work/bezo-village-breakdown.webp"},
+        ],
+    },
+    {
+        "title": "Uttara Center Metro Station, Dhaka",
+        "tag": "Blender 3D · Architecture & drone film",
+        "description": (
+            "A drone film of Uttara Center Metro Station on Dhaka's MRT Line 6: the "
+            "station building, ticket hall and platforms with Bangla and English "
+            "signs, the elevated track and bridge, trains and the roads around it. "
+            "The breakdown goes from wireframe to grey model, building the parts, "
+            "and colours and materials."
+        ),
+        "details": ["Blender", "3D model and film", "Bangla & English signage", "4-step breakdown"],
+        "credits": "3D model and film by Jonayed Hossain",
+        "videos": [
+            {"label": "Drone film", "src": "work/uttara-metro.mp4", "poster": "work/uttara-metro.webp"},
+            {"label": "Breakdown", "src": "work/uttara-metro-breakdown.mp4", "poster": "work/uttara-metro-breakdown.webp"},
+        ],
+    },
 ]
 
 GITHUB = "https://github.com/Jonayed100"
@@ -199,7 +257,7 @@ PROJECTS = [
 PUBLICATIONS = [
     {
         "title": "Compact Vision Transformers For BFMRX Bone Fracture Detection",
-        "venue": "IEEE · SaTC 2026",
+        "venue": "IEEE SaTC 2026 · Presented in Houston, Texas, USA",
         "description": (
             "A compact vision transformer approach for bone fracture detection "
             "from medical imaging."
@@ -211,7 +269,7 @@ PUBLICATIONS = [
             "Blockchain Based Document Verification System Using Ethereum "
             "Smart Contracts and Cryptographic Hashing"
         ),
-        "venue": "IEEE · SaTC 2026",
+        "venue": "IEEE SaTC 2026 · Presented in Houston, Texas, USA",
         "description": (
             "A document verification framework using Ethereum smart contracts "
             "and cryptographic hashing to establish tamper-proof, "
@@ -249,6 +307,7 @@ NAV_SECTIONS = [
     {"label": "About", "id": "#about"},
     {"label": "Achievements", "id": "#achievements"},
     {"label": "Work", "id": "#work"},
+    {"label": "3D Work", "id": "#three-d"},
     {"label": "Research", "id": "#research"},
     {"label": "Contact", "id": "#contact"},
 ]
@@ -275,6 +334,7 @@ def index():
         stats=STATS,
         achievements=ACHIEVEMENTS,
         projects=PROJECTS,
+        works_3d=WORKS_3D,
         publications=PUBLICATIONS,
         contact_links=CONTACT_LINKS,
         current_year=datetime.now().year,

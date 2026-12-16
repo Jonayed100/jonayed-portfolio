@@ -74,8 +74,12 @@ at the top of `app.py` (`PROFILE`, `SKILLS`, `PROJECTS`, `PUBLICATIONS`,
 `CONTACT_LINKS`, etc.). Edit those and refresh the page; you shouldn't
 need to touch `templates/index.html` or the CSS/JS for routine updates.
 
-Projects can have a `github` and a `live` link; certificates go in
-`ACHIEVEMENTS` (an `image` is optional — put it in `static/achievements/`).
+Projects can have a `github` and a `live` link. Certificates go in
+`ACHIEVEMENTS`, with a small picture (`image`) and a big one (`full`) in
+`static/achievements/`; tapping a certificate opens the big picture.
+Blender films go in `WORKS_3D`, each with its film and breakdown video and a
+poster picture in `static/work/` (MP4/H.264 with `+faststart`, so they start
+playing straight away).
 Contact links are in `CONTACT_LINKS`.
 
 The 3D scene works on phones too: it renders fewer pixels when a device is
