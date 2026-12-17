@@ -1,10 +1,13 @@
 # Jonayed Hossain — Portfolio (Flask)
 
 A single-page, animated portfolio site with a 3D background built in code
-with [three.js](https://threejs.org): an angular "JH" monogram in dark
-metal with emerald circuit lines, inside rotating diamond frames, over a
-glowing green grid floor with rising sparks. Scrolling the page splits it
-into layers like an exploded view, and it locks back together at the end. On
+with [three.js](https://threejs.org): a transforming machine. The "JH"
+monogram is built from gunmetal armour panels with bolts, vents, glowing
+slits and spinning gears, over a green energy core that shows through the
+seams. When the page opens the parts fly in and lock together with sparks;
+when you scroll into a section the panels pop out, flip and slam into a new
+shape (AI, a star, </>, 3D, a magnifier, then JH again). It has a film look:
+low sun, warm rim light, lens flares, bloom, film grain and camera shake. On
 top sit glass panels with the content, a custom cursor, glitch text, a
 command palette (⌘K) and 3D-tilt cards.
 
@@ -20,8 +23,9 @@ portfolio-flask/
 ├── static/
 │   ├── css/style.css       # All styling
 │   ├── js/main.js          # Interactivity (cursor, palette, typing, tilt…)
-│   ├── js/scene.js         # The 3D JH monogram (three.js)
-│   └── vendor/             # three.js r160 (MIT licence), served from this site
+│   ├── js/scene.js         # The 3D transforming machine (three.js)
+│   ├── js/mech-shapes.js   # The shapes it turns into, cut into armour panels
+│   └── vendor/             # three.js r160 + its post-processing add-ons (MIT licence)
 ├── .vscode/
 │   ├── launch.json          # Run/debug config for VS Code
 │   └── settings.json
