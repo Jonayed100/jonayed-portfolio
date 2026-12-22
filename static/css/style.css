@@ -303,6 +303,7 @@ section{position:relative;z-index:2;padding:140px 48px;max-width:1180px;margin:0
   .work{grid-template-columns:1fr;gap:24px;padding:24px 20px;}
   .work-videos{gap:12px;}
   .work-video{width:auto;flex:1;}
+  .work-video:only-child{flex:0 1 260px;margin:0 auto;}
 }
 
 /* ---- certificate viewer ---- */
