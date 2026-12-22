@@ -146,6 +146,22 @@ ACHIEVEMENTS = [
 # Blender 3D work: each has the finished film and a breakdown (static/work/).
 WORKS_3D = [
     {
+        "title": "Terminal 3, Hazrat Shahjalal International Airport",
+        "tag": "Blender 3D · Architecture & night drone film",
+        "description": (
+            "A 30-second night film of Terminal 3 at Dhaka's Hazrat Shahjalal "
+            "International Airport. A drone shot over the whole terminal and the "
+            "city lights, then an FPV flight down to the wet forecourt, under the "
+            "tree-shaped columns of the departures canopy and along the kerb with "
+            "cars and travellers. Rendered with path-traced light in Cycles."
+        ),
+        "details": ["Blender 5.3", "Cycles", "Python (bpy) build", "Shader nodes & compositor"],
+        "credits": "3D film by Jonayed Hossain · Open 3D models: Rocketbox, Gazebo, FlightGear",
+        "videos": [
+            {"label": "Night film", "src": "work/terminal3.mp4", "poster": "work/terminal3.webp"},
+        ],
+    },
+    {
         "title": "Bezo — Monsoon Village",
         "tag": "Blender 3D · Character & environment",
         "description": (
