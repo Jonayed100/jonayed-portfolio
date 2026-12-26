@@ -146,6 +146,24 @@ ACHIEVEMENTS = [
 # Blender 3D work: each has the finished film and a breakdown (static/work/).
 WORKS_3D = [
     {
+        "title": "Rooppur Nuclear Power Plant & Hardinge Bridge",
+        "tag": "Blender 3D · Night FPV drone film",
+        "description": (
+            "A 41-second night FPV film on the Padma. It starts on the steel "
+            "trusses of Hardinge Bridge and flies over the river and the road "
+            "bridge with buses and trucks, then on to Rooppur Nuclear Power Plant: "
+            "workers on the road, up the lit cooling towers and over the reactor "
+            "domes, ending on the plant and the moon reflected in the river. "
+            "Path-traced in Cycles at 60 fps."
+        ),
+        "details": ["Blender 5.3", "Cycles path tracing", "Python scripting", "Compositing"],
+        "credits": ("3D film by Jonayed Hossain · Textures: Poly Haven · Models: Sketchfab (CC BY) · "
+                    "Map data: OpenStreetMap · Rendered on Apple M1"),
+        "videos": [
+            {"label": "Night film", "src": "work/rooppur.mp4", "poster": "work/rooppur.webp"},
+        ],
+    },
+    {
         "title": "Terminal 3, Hazrat Shahjalal International Airport",
         "tag": "Blender 3D · Architecture & night drone film",
         "description": (
