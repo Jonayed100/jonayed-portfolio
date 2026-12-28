@@ -146,6 +146,26 @@ ACHIEVEMENTS = [
 # Blender 3D work: each has the finished film and a breakdown (static/work/).
 WORKS_3D = [
     {
+        "title": "Allianz Arena, Munich",
+        "tag": "Blender 3D · FPV drone film + breakdown",
+        "description": (
+            "A one-minute FPV film of the Allianz Arena in one continuous flight. "
+            "It starts with the whole stadium glowing red at sunset, follows the "
+            "façade and crosses the roof, then drops inside: along the stands, past "
+            "the big screens, right under the roof lights and low over the grass to "
+            "the goal. The model has 72,495 individual seats and 2,808 roof and "
+            "façade cushions. The breakdown shows it built up from wireframe to "
+            "final render."
+        ),
+        "details": ["Blender", "Cycles path tracing", "Python scripting", "OpenCV compositing"],
+        "credits": ("3D film by Jonayed Hossain · Unofficial fan film, not made for or endorsed by "
+                    "FC Bayern München or Allianz"),
+        "videos": [
+            {"label": "Final film", "src": "work/allianz-arena.mp4", "poster": "work/allianz-arena.webp"},
+            {"label": "Breakdown", "src": "work/allianz-arena-breakdown.mp4", "poster": "work/allianz-arena-breakdown.webp"},
+        ],
+    },
+    {
         "title": "Rooppur Nuclear Power Plant & Hardinge Bridge",
         "tag": "Blender 3D · Night FPV drone film",
         "description": (
